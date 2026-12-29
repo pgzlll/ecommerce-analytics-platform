@@ -30,3 +30,7 @@ data/archive/*.csv
 # IDE settings
 .idea/
 .vscode/
+
+# DuckDB veritabanı (scripts/build_db.py ile yeniden kurulur)
+*.duckdb
+*.duckdb.wal
