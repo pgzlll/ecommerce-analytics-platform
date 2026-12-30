@@ -6,7 +6,7 @@ kontrol edilebilir cevaplar alması (AI Engineer portföy projesi, Olist verisi)
 ## Yol haritası
 Sırayla ilerle; kullanıcı istemeden sonraki aşamaya geçme. Aşama bitince kutuyu işaretle.
 - [x] **1. Veri temeli:** DuckDB, temizlik, 5 KPI.
-- [ ] **2. SQL aracı:** agent'ın sorgu çalıştıracağı fonksiyon. Salt okunur bağlantı, yalnız `SELECT`, satır ve süre sınırı, anlaşılır hata mesajı.
+- [x] **2. SQL aracı:** agent'ın sorgu çalıştıracağı fonksiyon. Salt okunur bağlantı, yalnız `SELECT`, satır ve süre sınırı, anlaşılır hata mesajı.
   Bitti: yazma/silme denemeleri reddediliyor, testler geçiyor.
 - [ ] **3. Agent:** soru → tablo şemasına bak → SQL yaz → çalıştır → hata varsa düzelt → cevapla. Cevapta kullanılan SQL de gösterilir; veri yetmiyorsa tahmin etmez, söyler.
   Bitti: 5 KPI sorusunu `sql/03_kpis.sql` ile aynı sonuçla cevaplıyor.
@@ -29,11 +29,14 @@ API anahtarları yalnız `.env` dosyasında durur, commit edilmez.
 - Kurulum: `.venv/bin/python -m pip install -r requirements.txt`
 - Veritabanını kur: `.venv/bin/python scripts/build_db.py`
 - KPI'ları çalıştır: `.venv/bin/python scripts/run_kpis.py`
+- Testler: `.venv/bin/python -m pytest` (önce veritabanı kurulmuş olmalı)
 
 ## Yapı
 - `data/archive/`: ham CSV'ler, değiştirme (git'te yok)
 - `data/olist.duckdb`: üretilen veritabanı (git'te yok)
 - `sql/01_load.sql` → `raw` şeması; `sql/02_clean.sql` → temiz tablolar (`main`); `sql/03_kpis.sql`
+- `agent/sql_tool.py`: `run_query(sql)`, agent'ın veritabanına tek erişim yolu (yalnız `SELECT`, 200 satır, 10 sn, `raw` kapalı)
+- `tests/`: pytest testleri
 
 ## Veri kuralları
 - Analizde temiz tabloları kullan, `raw.*` değil.
